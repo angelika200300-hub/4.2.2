@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { Container, SimpleGrid } from '@mantine/core';
+import { SimpleGrid } from '@mantine/core';
 import { useTypedDispatch, useTypedSelector } from '../../hooks/redux';
 import { fetchProducts } from '../../store/reducers/CatalogSlice';
 import { Header } from '../Header/Header';
@@ -27,7 +27,7 @@ export const Catalog = () => {
             {cart && (cartItems.length === 0 ? <CartEmpty /> : <Cart />)}
 
             <h1>Catalog</h1>
-            <Container className="catalogContainer" size={1280}>
+            <div className="catalogContainer">
                 <SimpleGrid className="productGrid" cols={4}>
                     {isLoading
                         ? Array.from({ length: 8 }).map((_, i) => (
@@ -37,7 +37,7 @@ export const Catalog = () => {
                             <CardItem key={item.id} item={item} />
                         ))}
                 </SimpleGrid>
-            </Container>
+            </div >
 
             {error && <div className="error">{error}</div>}
         </>
